@@ -1,0 +1,161 @@
+@import "tailwindcss" source(".");
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", "Mukta", system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque Variable", "Mukta", system-ui, sans-serif;
+
+  --color-ink: #17141f;
+  --color-cream: #fff8e8;
+  --color-lime: #c9f65a;
+  --color-mint: #8ef0c6;
+  --color-sky: #92d2ff;
+  --color-lilac: #cbb2ff;
+  --color-pink: #ff9bd6;
+  --color-sun: #ffe054;
+  --color-peach: #ffae70;
+  --color-coral: #ff8073;
+
+  /* Hard shadows with no blur: everything looks like a sticker on paper. */
+  --shadow-hard-sm: 2px 2px 0 0 var(--color-ink);
+  --shadow-hard: 4px 4px 0 0 var(--color-ink);
+  --shadow-hard-lg: 6px 6px 0 0 var(--color-ink);
+
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  --animate-from-left: from-left 0.6s 0.15s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+  --animate-from-right: from-right 0.6s 0.15s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+  --animate-rise: rise 0.3s ease-out backwards;
+  --animate-bob: bob 2.4s ease-in-out infinite;
+  --animate-caret: caret 1s steps(1) infinite;
+  --animate-wiggle: wiggle 0.5s ease-in-out infinite;
+
+  @keyframes pop {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+  }
+  @keyframes from-left {
+    from {
+      transform: translateX(-1.5rem);
+    }
+  }
+  @keyframes from-right {
+    from {
+      transform: translateX(1.5rem);
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(1.5rem);
+      opacity: 0;
+    }
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-0.35rem);
+    }
+  }
+  @keyframes caret {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes wiggle {
+    25% {
+      transform: rotate(-7deg);
+    }
+    75% {
+      transform: rotate(7deg);
+    }
+  }
+}
+
+/* The page changes colour as the game heats up: lime lobby, then sky, sun and pink levels, lilac finale.
+   A level's action colour is never the next level's page colour, so the level-up card can't pass for a button. */
+@theme inline {
+  --color-page: var(--page);
+  --color-action: var(--action);
+}
+
+:root {
+  --page: var(--color-lime);
+  --action: var(--color-pink);
+}
+[data-theme="sky"] {
+  --page: var(--color-sky);
+  --action: var(--color-pink);
+}
+[data-theme="sun"] {
+  --page: var(--color-sun);
+  --action: var(--color-sky);
+}
+[data-theme="pink"] {
+  --page: var(--color-pink);
+  --action: var(--color-lime);
+}
+[data-theme="lilac"] {
+  --page: var(--color-lilac);
+  --action: var(--color-lime);
+}
+
+@layer base {
+  html {
+    background-color: var(--page);
+    background-image: radial-gradient(rgb(23 20 31 / 0.14) 1.5px, transparent 1.6px);
+    background-size: 22px 22px;
+    transition: background-color 0.5s ease;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    overscroll-behavior-y: none;
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  /* A second ring with a gap, so focus stands out from the outlines everything already has. */
+  :focus-visible {
+    outline: 4px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  /* Headings and panels take focus when the screen changes. They are not controls, so no outline. */
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: #fff;
+  }
+}
+
+.eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5s infinite;
+}
+@keyframes blink {
+  0%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  98% {
+    transform: scaleY(0.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
