@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ANSWER_MAX, type RoomView } from "../../../shared/types";
 import { Avatar } from "../Avatar";
-import { send, session, setNotice, useGame } from "../net";
+import { leaveRoom, send, session, setNotice, useGame } from "../net";
 import { Button, RoundHeader, Screen, TimerBar, Title } from "../ui";
 import { useCountdown } from "../useCountdown";
 
@@ -143,6 +143,14 @@ export function Write({ view }: { view: RoomView }) {
           );
         })}
       </ul>
+
+      <button
+        type="button"
+        onClick={leaveRoom}
+        className="min-h-11 self-center px-4 font-bold underline decoration-3 underline-offset-4"
+      >
+        Leave game
+      </button>
     </Screen>
   );
 }

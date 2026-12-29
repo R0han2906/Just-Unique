@@ -11,6 +11,7 @@ next-env.d.ts
 test-game.ps1
 DEPLOYMENT_GUIDE.md
 START_HERE.md
+DEPLOY.md
 
 # IDE and editor files
 .vscode/

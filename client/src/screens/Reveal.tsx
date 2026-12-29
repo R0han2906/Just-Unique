@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { AnswerGroup, PublicPlayer, RoomView, VoteView } from "../../../shared/types";
 import { Avatar } from "../Avatar";
-import { send, setNotice, useGame } from "../net";
+import { leaveRoom, send, setNotice, useGame } from "../net";
 import { Button, listNames, RoundHeader, Screen, TimerBar, Title, Waiting } from "../ui";
 import { useCountdown } from "../useCountdown";
 
@@ -108,6 +108,14 @@ export function Reveal({ view }: { view: RoomView }) {
           No answer: {listNames(blanks.map((p) => p.name))}
         </p>
       )}
+
+      <button
+        type="button"
+        onClick={leaveRoom}
+        className="min-h-11 self-center px-4 font-bold underline decoration-3 underline-offset-4"
+      >
+        Leave game
+      </button>
     </Screen>
   );
 }

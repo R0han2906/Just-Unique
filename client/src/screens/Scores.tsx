@@ -1,6 +1,6 @@
 import type { NextRound, RoomView } from "../../../shared/types";
 import { Avatar } from "../Avatar";
-import { send, setNotice, useGame } from "../net";
+import { leaveRoom, send, setNotice, useGame } from "../net";
 import { Button, listNames, RoundHeader, Screen, Title } from "../ui";
 import { useCountdown } from "../useCountdown";
 
@@ -78,6 +78,14 @@ export function Scores({ view }: { view: RoomView }) {
           );
         })}
       </ol>
+
+      <button
+        type="button"
+        onClick={leaveRoom}
+        className="min-h-11 self-center px-4 font-bold underline decoration-3 underline-offset-4"
+      >
+        Leave game
+      </button>
     </Screen>
   );
 }
