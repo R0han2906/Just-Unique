@@ -6,3 +6,19 @@ next-env.d.ts
 .env
 .env.*
 .DS_Store
+
+# Test and documentation files
+test-game.ps1
+DEPLOYMENT_GUIDE.md
+START_HERE.md
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+Thumbs.db
+.DS_Store
