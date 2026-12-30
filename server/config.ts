@@ -33,9 +33,9 @@ export const defaultConfig: GameConfig = {
     { rounds: 3, writeMs: 25_000 },
     { rounds: 3, writeMs: 20_000 },
   ],
-  revealMs: 30_000,
-  voteMs: 10_000,
-  scoresMs: 10_000,
+  revealMs: 20_000,  // Reduced from 30s to 20s
+  voteMs: 8_000,     // Reduced from 10s to 8s
+  scoresMs: 8_000,   // Reduced from 10s to 8s
   dropGraceMs: 2_500,
   hostGoneMs: 15_000,
   emptyRoomMs: 10 * 60_000,
