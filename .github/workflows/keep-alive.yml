@@ -1,0 +1,31 @@
+name: Keep Render Server Alive
+
+on:
+  schedule:
+    # Runs every 10 minutes (GitHub Actions minimum is 5 mins, but let's use 10)
+    - cron: '*/10 * * * *'
+  workflow_dispatch: # Allows manual trigger from Actions tab
+
+jobs:
+  ping-server:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Ping health endpoint
+        run: |
+          # Replace YOUR-APP-NAME with your actual Render app name
+          RENDER_URL="https://just-unique.onrender.com/healthz"
+          
+          echo "🔄 Pinging server at $(date)"
+          
+          # Ping the health endpoint
+          RESPONSE=$(curl -s -o /dev/null -w "%{http_code}" $RENDER_URL)
+          
+          if [ $RESPONSE -eq 200 ]; then
+            echo "✅ Server is alive! Status: $RESPONSE"
+          else
+            echo "⚠️ Server responded with status: $RESPONSE"
+          fi
+          
+          # Always exit successfully so the workflow doesn't fail
+          exit 0
